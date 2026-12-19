@@ -88,6 +88,64 @@ color:white;
 transform:translateY(-3px);
 }
 
+/* TV Downloader Code အတွက် Style အသစ် */
+.tv-code-section{
+margin-top:30px;
+padding-top:25px;
+border-top:1px solid #2a3a5c;
+text-align:center;
+}
+
+.tv-code-section h3{
+color:#1fb6ff;
+font-size:24px;
+margin-bottom:15px;
+}
+
+.code-grid{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.code-box{
+background:#0b1733;
+border:2px dashed #1fb6ff;
+border-radius:15px;
+padding:15px 25px;
+min-width:180px;
+cursor:pointer;
+transition:.3s;
+}
+
+.code-box:hover{
+background:#102247;
+transform:scale(1.03);
+}
+
+.code-label{
+display:block;
+font-size:14px;
+color:#bfc9d8;
+margin-bottom:5px;
+}
+
+.code-number{
+font-size:32px;
+font-weight:bold;
+color:#00e5ff;
+letter-spacing:3px;
+}
+
+.copy-hint{
+display:block;
+font-size:12px;
+color:#7d92b8;
+margin-top:5px;
+}
+/* ------------------------------------ */
+
 .feature{
 text-align:center;
 }
@@ -161,6 +219,10 @@ font-size:18px;
 font-size:18px;
 }
 
+.code-number{
+font-size:26px;
+}
+
 }
 
 </style>
@@ -195,6 +257,27 @@ MH Pro VPN Myanmar, Secure and Unlimited VPN for Android
 <a href="https://youtu.be/jE3J1S6bpg8?si=bmr36mU7n3X2_d2X" class="btn btn-secondary">
 🎦 Tv တွင်ထည့်နည်း
 </a>
+
+<!-- TV Downloader Codes Section -->
+<div class="tv-code-section">
+<h3>📺 TV Downloader Code</h3>
+<div class="code-grid">
+
+<div class="code-box" onclick="copyCode('123456', this)">
+<span class="code-label">Code 1</span>
+<span class="code-number">123456</span>
+<span class="copy-hint">နှိပ်၍ Copy ကူးပါ</span>
+</div>
+
+<div class="code-box" onclick="copyCode('654321', this)">
+<span class="code-label">Code 2</span>
+<span class="code-number">654321</span>
+<span class="copy-hint">နှိပ်၍ Copy ကူးပါ</span>
+</div>
+
+</div>
+</div>
+<!-- End TV Downloader Codes Section -->
 
 </div>
 
@@ -276,6 +359,20 @@ Enjoy smooth streaming, gaming and secure browsing with lightning-fast speeds.
 </div>
 
 </div>
+
+<script>
+function copyCode(code, element) {
+    navigator.clipboard.writeText(code).then(function() {
+        var hint = element.querySelector('.copy-hint');
+        hint.innerText = 'Copied! ✔';
+        hint.style.color = '#00e5ff';
+        setTimeout(function() {
+            hint.innerText = 'နှိပ်၍ Copy ကူးပါ';
+            hint.style.color = '#7d92b8';
+        }, 2000);
+    });
+}
+</script>
 
 </body>
 </html>
